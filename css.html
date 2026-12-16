@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSS section with a layout, variables and animation demo">
+  <title>CSS | Anish Kumal ePortfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anish<span>.</span>dev</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="fullstack.html">Full Stack</a></li><li><a href="html.html">HTML</a></li><li><a href="css.html" class=active aria-current=page>CSS</a></li><li><a href="bootstrap.html">Bootstrap</a></li><li><a href="javascript.html">JavaScript</a></li></ul>
+  </div>
+</nav>
+<main>
+<header class="page-head"><div class="wrap">
+  <div class="num">SECTION 3 OF 5</div>
+  <h1>CSS</h1>
+  <p>Cascading Style Sheets control how HTML looks: colour, spacing, layout, animation and how the page adapts to different screens.</p>
+</div></header>
+<section class="block"><div class="wrap">
+  <h2>What I understand</h2>
+  <div class="grid cols-3"><article class="card static"><div class="tag">SELECTORS</div><h3>Targeting elements</h3><p>Element, class (<code>.card</code>), id (<code>#nav</code>), descendant, attribute, pseudo-classes (<code>:hover</code>, <code>:nth-child</code>) and pseudo-elements (<code>::before</code>, <code>::after</code>).</p></article><article class="card static"><div class="tag">CASCADE</div><h3>Specificity &amp; inheritance</h3><p>When rules conflict, specificity, source order and <code>!important</code> decide the winner. Some properties like <code>color</code> and <code>font</code> inherit from parents.</p></article><article class="card static"><div class="tag">BOX MODEL</div><h3>Size and spacing</h3><p>Every element is content + padding + border + margin. <code>box-sizing: border-box</code> makes widths easier to predict.</p></article><article class="card static"><div class="tag">LAYOUT</div><h3>Flexbox &amp; Grid</h3><p>Flexbox arranges items in one direction; Grid controls rows and columns together. Both replace old float-based layouts.</p></article><article class="card static"><div class="tag">VARIABLES</div><h3>Custom properties</h3><p><code>--brand</code> defined once on <code>:root</code> and reused with <code>var(--brand)</code> makes theming, such as dark mode, easy.</p></article><article class="card static"><div class="tag">RESPONSIVE</div><h3>Media queries</h3><p><code>@media</code> rules change styles at breakpoints so one page works on phones, tablets and desktops.</p></article></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>Example: key techniques</h2>
+  <pre><code>:root { --brand: #6c4cff; --gap: 1rem; }
+
+.cards {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+.card { transition: transform .25s ease; }
+.card:hover { transform: translateY(-6px); }
+
+@keyframes bounce { 40% { transform: translateY(-18px); } }
+
+@media (max-width: 520px) {
+  .toolbar { justify-content: center; }
+}</code></pre>
+</div></section>
+
+<section class="block" id="demo"><div class="wrap">
+  <h2>Live demonstration</h2>
+  <div class="demo-frame">
+    <div class="demo-bar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <span>demos/css-demo.html - Layout, Variables and Animation</span>
+      <a href="demos/css-demo.html" target="_blank" rel="noopener">Open in new tab &#8599;</a>
+    </div>
+    <iframe src="demos/css-demo.html" title="demos/css-demo.html - Layout, Variables and Animation" loading="lazy"></iframe>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>What the demo shows and how it works</h2>
+  <ol class="steps"><li><strong>Variables and theming:</strong> colours live in <code>:root</code>. The <em>Toggle dark mode</em> button adds a <code>dark</code> class to <code>body</code>, which redefines the variables, so the whole page re-themes with one line of JavaScript.</li><li><strong>Flexbox:</strong> the gradient toolbar uses <code>display:flex</code>, <code>justify-content: space-between</code> and <code>flex-wrap</code>.</li><li><strong>Grid:</strong> the four cards use <code>repeat(auto-fit, minmax(170px, 1fr))</code>, so the number of columns changes automatically with the width. Hover a card to see the <code>transition</code>/<code>transform</code>.</li><li><strong>Pseudo-selectors:</strong> <code>:nth-child(odd)</code> bolds alternate list items, <code>::marker</code> colours bullets, and <code>::after</code> draws the animated link underline.</li><li><strong>Animation:</strong> three dots use <code>@keyframes bounce</code> with staggered <code>animation-delay</code>.</li><li><strong>Responsive:</strong> a <code>@media (max-width: 520px)</code> rule changes the note's colour and text on small screens. Open the demo in a new tab and resize the window.</li></ol>
+</div></section>
+
+<div class="wrap pager"><a class="btn ghost" href="html.html">&larr; HTML</a><a class="btn" href="bootstrap.html">Bootstrap &rarr;</a></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Anish Kumal &middot; ISMT College &middot; BSc IT &middot; CET138 Full Stack Development &middot; Assignment 1<br>
+    <a href="mailto:anishkumal1000@gmail.com">anishkumal1000@gmail.com</a></p>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

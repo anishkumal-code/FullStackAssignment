@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTML section with a semantic page demo">
+  <title>HTML | Anish Kumal ePortfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anish<span>.</span>dev</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="fullstack.html">Full Stack</a></li><li><a href="html.html" class=active aria-current=page>HTML</a></li><li><a href="css.html">CSS</a></li><li><a href="bootstrap.html">Bootstrap</a></li><li><a href="javascript.html">JavaScript</a></li></ul>
+  </div>
+</nav>
+<main>
+<header class="page-head"><div class="wrap">
+  <div class="num">SECTION 2 OF 5</div>
+  <h1>HTML</h1>
+  <p>HyperText Markup Language gives a web page its structure and meaning. It tells the browser what each piece of content is: a heading, a paragraph, a list, a form or an image.</p>
+</div></header>
+<section class="block"><div class="wrap">
+  <h2>What I understand</h2>
+  <div class="grid cols-3"><article class="card static"><div class="tag">STRUCTURE</div><h3>Document skeleton</h3><p>Every page has <code>&lt;!DOCTYPE html&gt;</code>, <code>html</code>, <code>head</code> (metadata, title, links) and <code>body</code> (visible content).</p></article><article class="card static"><div class="tag">SEMANTICS</div><h3>Meaningful elements</h3><p><code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code>, <code>section</code>, <code>aside</code> and <code>footer</code> describe purpose, helping accessibility and SEO.</p></article><article class="card static"><div class="tag">CONTENT</div><h3>Text, lists, tables, media</h3><p>Headings <code>h1-h6</code>, <code>p</code>, <code>ul/ol</code>, <code>table</code>, <code>a</code>, <code>img</code> and <code>figure</code> carry the content.</p></article><article class="card static"><div class="tag">FORMS</div><h3>Collecting input</h3><p><code>input</code> types (text, email, checkbox...), <code>label</code>, <code>select</code>, <code>textarea</code> and attributes like <code>required</code> give built-in validation.</p></article><article class="card static"><div class="tag">ATTRIBUTES</div><h3>Extra information</h3><p><code>id</code>, <code>class</code>, <code>href</code>, <code>alt</code>, <code>aria-*</code> and <code>data-*</code> configure elements and connect them to CSS and JavaScript.</p></article><article class="card static"><div class="tag">ACCESSIBILITY</div><h3>Usable by everyone</h3><p>Correct heading order, <code>alt</code> text, labels linked with <code>for</code>, and landmarks so screen readers can navigate.</p></article></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>Example: semantic page skeleton</h2>
+  <pre><code>&lt;header&gt;&lt;h1&gt;My Study Profile&lt;/h1&gt;&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;About&lt;/h2&gt;
+    &lt;p&gt;Uses &lt;strong&gt;semantic&lt;/strong&gt; elements.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;form&gt;
+    &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+    &lt;input type=&quot;email&quot; id=&quot;email&quot; required&gt;
+    &lt;button type=&quot;submit&quot;&gt;Send&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/main&gt;
+&lt;footer&gt;&lt;small&gt;&amp;copy; 2026&lt;/small&gt;&lt;/footer&gt;</code></pre>
+</div></section>
+
+<section class="block" id="demo"><div class="wrap">
+  <h2>Live demonstration</h2>
+  <div class="demo-frame">
+    <div class="demo-bar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <span>demos/html-demo.html - Semantic Student Profile</span>
+      <a href="demos/html-demo.html" target="_blank" rel="noopener">Open in new tab &#8599;</a>
+    </div>
+    <iframe src="demos/html-demo.html" title="demos/html-demo.html - Semantic Student Profile" loading="lazy"></iframe>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>What the demo shows and how it works</h2>
+  <ol class="steps"><li><strong>Landmarks:</strong> the page is divided with <code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code>, <code>section</code>, <code>aside</code> and <code>footer</code> instead of anonymous <code>div</code>s.</li><li><strong>Lists and table:</strong> an unordered list, an ordered list and a table with <code>thead</code>, <code>tbody</code>, <code>caption</code> and <code>scope</code> for accessibility.</li><li><strong>Media:</strong> a <code>figure</code> with <code>figcaption</code> wraps an inline SVG that has <code>role=&quot;img&quot;</code> and an <code>aria-label</code>; an external link uses <code>rel=&quot;noopener&quot;</code>.</li><li><strong>Form:</strong> <code>fieldset</code>/<code>legend</code> group fields, each <code>label</code> is tied to its input with <code>for</code>/<code>id</code>, and <code>required</code>, <code>minlength</code> and <code>type=&quot;email&quot;</code> make the browser validate without JavaScript. Try submitting it empty.</li></ol>
+</div></section>
+
+<div class="wrap pager"><a class="btn ghost" href="fullstack.html">&larr; Full Stack</a><a class="btn" href="css.html">CSS &rarr;</a></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Anish Kumal &middot; ISMT College &middot; BSc IT &middot; CET138 Full Stack Development &middot; Assignment 1<br>
+    <a href="mailto:anishkumal1000@gmail.com">anishkumal1000@gmail.com</a></p>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

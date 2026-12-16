@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JavaScript section with an interactive multi-feature demo">
+  <title>JavaScript | Anish Kumal ePortfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anish<span>.</span>dev</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="fullstack.html">Full Stack</a></li><li><a href="html.html">HTML</a></li><li><a href="css.html">CSS</a></li><li><a href="bootstrap.html">Bootstrap</a></li><li><a href="javascript.html" class=active aria-current=page>JavaScript</a></li></ul>
+  </div>
+</nav>
+<main>
+<header class="page-head"><div class="wrap">
+  <div class="num">SECTION 5 OF 5</div>
+  <h1>JavaScript</h1>
+  <p>JavaScript is the programming language of the browser. It makes pages interactive by reacting to user actions, changing the page, validating input and talking to servers.</p>
+</div></header>
+<section class="block"><div class="wrap">
+  <h2>What I understand</h2>
+  <div class="grid cols-3"><article class="card static"><div class="tag">BASICS</div><h3>Variables, types, control flow</h3><p><code>let</code>/<code>const</code>, strings, numbers, booleans, arrays and objects; <code>if/else</code>, loops and functions (including arrow functions).</p></article><article class="card static"><div class="tag">DOM</div><h3>Changing the page</h3><p><code>getElementById</code>, <code>querySelector</code>, <code>createElement</code>, <code>textContent</code> and <code>classList</code> read and update elements on the page.</p></article><article class="card static"><div class="tag">EVENTS</div><h3>Reacting to users</h3><p><code>addEventListener</code> handles click, input and submit events; <code>preventDefault()</code> stops default browser behaviour.</p></article><article class="card static"><div class="tag">ARRAYS</div><h3>Working with data</h3><p><code>map</code>, <code>filter</code>, <code>reduce</code>, <code>forEach</code> and <code>find</code> transform lists without manual loops.</p></article><article class="card static"><div class="tag">STORAGE</div><h3>Remembering data</h3><p><code>localStorage</code> with <code>JSON.stringify/parse</code> keeps data between visits, wrapped in <code>try/catch</code> for safety.</p></article><article class="card static"><div class="tag">ASYNC</div><h3>Talking to servers</h3><p>Promises, <code>async/await</code> and <code>fetch</code> request data without freezing the page: the link to the back end in full stack development.</p></article></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>Example: events, DOM and arrays</h2>
+  <pre><code>const list = document.getElementById(&quot;taskList&quot;);
+
+form.addEventListener(&quot;submit&quot;, (e) =&gt; {
+  e.preventDefault();                       // stop page reload
+  const text = input.value.trim();
+  if (text === &quot;&quot;) { showError(); return; } // validation
+  tasks.push({ id: Date.now(), text, done: false });
+  localStorage.setItem(&quot;tasks&quot;, JSON.stringify(tasks));
+  render();                                 // update the DOM
+});
+
+const passed = students.filter(s =&gt; s.mark &gt;= 50).map(s =&gt; s.name);
+
+const data = await fetch(&quot;/api/profile&quot;).then(r =&gt; r.json());</code></pre>
+</div></section>
+
+<section class="block" id="demo"><div class="wrap">
+  <h2>Live demonstration</h2>
+  <div class="demo-frame">
+    <div class="demo-bar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <span>demos/js-demo.html - Task Manager and Tools</span>
+      <a href="demos/js-demo.html" target="_blank" rel="noopener">Open in new tab &#8599;</a>
+    </div>
+    <iframe src="demos/js-demo.html" title="demos/js-demo.html - Task Manager and Tools" loading="lazy"></iframe>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>What the demo shows and how it works</h2>
+  <ol class="steps"><li><strong>Task manager:</strong> adding a task pushes an object into an array, saves it with <code>localStorage</code> and calls <code>render()</code>, which rebuilds the list using <code>createElement</code>. Empty input shows an error message. Refresh the page and your tasks remain.</li><li><strong>Counter:</strong> a variable holds the state; one function updates it and displays whether it is even/odd and positive/negative with the <code>%</code> operator and conditional expressions.</li><li><strong>Tip calculator:</strong> listens to the <code>input</code> event, converts text with <code>parseFloat</code>, validates with <code>isNaN</code> and formats results using <code>toFixed(2)</code>.</li><li><strong>Array methods:</strong> buttons run <code>map</code>, <code>filter</code> and <code>reduce</code> on an array of student objects and print the result.</li><li><strong>Async:</strong> a <code>Promise</code> resolves after 1.2 seconds, and <code>async/await</code> with <code>try/catch</code> handles it, imitating a real API call to a back end.</li></ol>
+</div></section>
+
+<div class="wrap pager"><a class="btn ghost" href="bootstrap.html">&larr; Bootstrap</a><span></span></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Anish Kumal &middot; ISMT College &middot; BSc IT &middot; CET138 Full Stack Development &middot; Assignment 1<br>
+    <a href="mailto:anishkumal1000@gmail.com">anishkumal1000@gmail.com</a></p>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

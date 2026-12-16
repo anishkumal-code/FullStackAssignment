@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Overview of front end, back end and database with an interactive request simulator">
+  <title>What is Full Stack Development? | Anish Kumal ePortfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anish<span>.</span>dev</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="fullstack.html" class=active aria-current=page>Full Stack</a></li><li><a href="html.html">HTML</a></li><li><a href="css.html">CSS</a></li><li><a href="bootstrap.html">Bootstrap</a></li><li><a href="javascript.html">JavaScript</a></li></ul>
+  </div>
+</nav>
+<main>
+<header class="page-head"><div class="wrap">
+  <div class="num">SECTION 1 OF 5</div>
+  <h1>What is Full Stack Development?</h1>
+  <p>Full stack development means building every layer of a web application: what the user sees, the logic running on a server, and the database that stores the data.</p>
+</div></header>
+<section class="block"><div class="wrap">
+  <h2>The three layers</h2>
+  <div class="grid cols-3"><article class="card static"><div class="tag">FRONT END</div><h3>Client side</h3><p>Everything the user sees and touches in the browser, built with <strong>HTML</strong> (structure), <strong>CSS</strong> (design) and <strong>JavaScript</strong> (behaviour). Frameworks such as Bootstrap and React speed this up.</p></article><article class="card static"><div class="tag">BACK END</div><h3>Server side</h3><p>Code that runs on a server: receives requests, applies business rules, handles login and security. Languages include Node.js, Python, PHP, Java and C#.</p></article><article class="card static"><div class="tag">DATABASE</div><h3>Data storage</h3><p>Where information is saved permanently: relational (MySQL, PostgreSQL) or document based (MongoDB). The back end reads and writes it.</p></article></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>How a dynamic web application works</h2>
+  <p>A <strong>static</strong> website sends the same ready-made files to everyone. A <strong>dynamic</strong> application builds its response on the server using data, so different users can see different content (their profile, their orders, their messages).</p>
+  <ol class="steps">
+    <li>The user clicks a link or submits a form in the browser (client).</li>
+    <li>The browser sends an <strong>HTTP request</strong> (GET, POST, PUT, DELETE) to the server.</li>
+    <li>The back end checks the request, then queries the <strong>database</strong>.</li>
+    <li>The server sends back an <strong>HTTP response</strong> (an HTML page or JSON data) with a status code such as 200 or 404.</li>
+    <li>The browser displays the result and JavaScript updates the page.</li>
+  </ol>
+  <pre><code>// Front end (browser) asks the back end for data
+fetch(&quot;/api/students/1&quot;)
+  .then(res =&gt; res.json())
+  .then(student =&gt; console.log(student.name));
+
+// Back end (Node.js + Express) answers using the database
+app.get(&quot;/api/students/:id&quot;, async (req, res) =&gt; {
+  const student = await db.query(&quot;SELECT * FROM students WHERE id = ?&quot;, [req.params.id]);
+  res.json(student);
+});</code></pre>
+</div></section>
+
+<section class="block" id="demo"><div class="wrap">
+  <h2>Live demonstration: request simulator</h2>
+  <p>Click a layer or press the button to watch a request travel through the stack. This is a simulation written in JavaScript to visualise the flow.</p>
+  <div class="card static">
+    <div class="stack" id="stack">
+      <div class="layer" data-layer="front"><h4>&#128187; Front end</h4><small>Browser: HTML, CSS, JS</small></div>
+      <div class="layer" data-layer="back"><h4>&#9881;&#65039; Back end</h4><small>Server: Node / Python</small></div>
+      <div class="layer" data-layer="db"><h4>&#128451;&#65039; Database</h4><small>MySQL / MongoDB</small></div>
+    </div>
+    <p style="margin-top:1rem"><button class="btn" id="simBtn" type="button">&#9654; Send request: GET /api/students/1</button></p>
+    <div class="sim-log" id="simLog" aria-live="polite">Press the button to start, or click a layer to learn what it does.</div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>How the demo works</h2>
+  <ol class="steps"><li>Each box is a <code>div</code> with a <code>data-layer</code> attribute. JavaScript listens for clicks and shows the explanation for that layer.</li><li>The button runs a list of steps using <code>setTimeout</code>. Each step highlights one layer by adding the CSS class <code>on</code> and prints what is happening.</li><li>The order shows the real flow: browser &rarr; server &rarr; database &rarr; server &rarr; browser, ending with a <code>200 OK</code> JSON response.</li></ol>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>Why it matters to me</h2>
+  <ul class="check">
+    <li>A full stack developer understands how all parts connect, so they can debug problems anywhere in the flow.</li>
+    <li>Small teams and start-ups value people who can deliver a complete feature from interface to database.</li>
+    <li>The next modules will let me add a real back end and database to the front end skills shown in this portfolio.</li>
+  </ul>
+</div></section>
+
+<div class="wrap pager"><a class="btn ghost" href="index.html">&larr; Home</a><a class="btn" href="html.html">HTML &rarr;</a></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Anish Kumal &middot; ISMT College &middot; BSc IT &middot; CET138 Full Stack Development &middot; Assignment 1<br>
+    <a href="mailto:anishkumal1000@gmail.com">anishkumal1000@gmail.com</a></p>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

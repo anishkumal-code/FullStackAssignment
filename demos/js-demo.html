@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Demo - Task Manager and Tools</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 1rem; font-family: "Segoe UI", system-ui, sans-serif; background: #f4f6fb; color: #1b2036; }
+    h1 { font-size: 1.4rem; margin: 0 0 1rem; }
+    h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .panel { background: #fff; border-radius: 14px; padding: 1rem; box-shadow: 0 4px 14px rgba(20, 30, 70, .08); }
+    input[type=text], input[type=number] { padding: .5rem .6rem; border: 1px solid #c8cfe6; border-radius: 8px; font-size: 1rem; width: 100%; }
+    button { padding: .5rem .9rem; border: 0; border-radius: 8px; background: #4263eb; color: #fff; cursor: pointer; font-weight: 600; }
+    button:hover { background: #364fc7; }
+    button.sec { background: #e9ecf8; color: #1b2036; }
+    .row { display: flex; gap: .5rem; margin-bottom: .6rem; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li.task { display: flex; align-items: center; gap: .5rem; padding: .45rem .3rem; border-bottom: 1px solid #eef0f8; }
+    li.task span { flex: 1; }
+    li.task.done span { text-decoration: line-through; color: #8a92b2; }
+    li.task button { padding: .2rem .55rem; background: #ffe3e3; color: #c92a2a; }
+    .count { font-size: 2.4rem; font-weight: 800; text-align: center; margin: .3rem 0; }
+    .muted { color: #6b7394; font-size: .88rem; }
+    .out { background: #0f1530; color: #b6c4ff; border-radius: 10px; padding: .7rem; min-height: 3rem; font-family: Consolas, monospace; font-size: .85rem; white-space: pre-wrap; }
+    .err { color: #c92a2a; font-size: .85rem; min-height: 1.1rem; }
+  </style>
+</head>
+<body>
+  <h1>JavaScript Showcase</h1>
+  <div class="grid">
+
+    <!-- 1. To-do list: DOM manipulation, events, arrays, localStorage -->
+    <section class="panel">
+      <h2>1. Task manager (DOM + events + localStorage)</h2>
+      <form id="taskForm" class="row">
+        <input type="text" id="taskInput" placeholder="Add a task..." autocomplete="off">
+        <button type="submit">Add</button>
+      </form>
+      <div class="err" id="taskErr"></div>
+      <ul id="taskList"></ul>
+      <p class="muted" id="taskStats"></p>
+      <button class="sec" id="clearDone" type="button">Clear completed</button>
+    </section>
+
+    <!-- 2. Counter: variables, functions, state -->
+    <section class="panel">
+      <h2>2. Counter (state + functions)</h2>
+      <div class="count" id="count">0</div>
+      <div class="row">
+        <button id="dec" type="button">- 1</button>
+        <button id="inc" type="button">+ 1</button>
+        <button class="sec" id="reset" type="button">Reset</button>
+      </div>
+      <p class="muted" id="parity"></p>
+    </section>
+
+    <!-- 3. Tip calculator: input, maths, validation -->
+    <section class="panel">
+      <h2>3. Tip calculator (input + validation)</h2>
+      <div class="row">
+        <input type="number" id="bill" placeholder="Bill amount" min="0" step="0.01">
+        <input type="number" id="pct" placeholder="Tip %" min="0" value="10">
+      </div>
+      <div class="err" id="tipErr"></div>
+      <div class="out" id="tipOut">Enter an amount to see the total.</div>
+    </section>
+
+    <!-- 4. Array methods + objects + loops -->
+    <section class="panel">
+      <h2>4. Array methods (map / filter / reduce)</h2>
+      <p class="muted">Data: students with marks</p>
+      <div class="row">
+        <button id="btnMap" type="button">map</button>
+        <button id="btnFilter" type="button">filter (&ge; 50)</button>
+        <button id="btnReduce" type="button">reduce (avg)</button>
+      </div>
+      <div class="out" id="arrOut"></div>
+    </section>
+
+    <!-- 5. Fetch-style async / Promise -->
+    <section class="panel">
+      <h2>5. Async code (Promise + setTimeout)</h2>
+      <p class="muted">Simulates a server request that takes 1.2 seconds, like a call to a back-end API.</p>
+      <div class="row"><button id="btnLoad" type="button">Load profile</button></div>
+      <div class="out" id="asyncOut">Waiting...</div>
+    </section>
+
+  </div>
+
+  <script>
+    'use strict';
+
+    /* ---------- 1. Task manager ---------- */
+    const taskForm = document.getElementById('taskForm');
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+    const taskErr = document.getElementById('taskErr');
+    const taskStats = document.getElementById('taskStats');
+    let tasks = [];
+
+    // localStorage can fail (private mode), so always use try/catch
+    function loadTasks() {
+      try { tasks = JSON.parse(localStorage.getItem('cet138-tasks')) || []; }
+      catch (e) { tasks = []; }
+      if (tasks.length === 0) {
+        tasks = [{ id: 1, text: 'Read the CET138 brief', done: true }, { id: 2, text: 'Build the ePortfolio', done: false }];
+      }
+    }
+    function saveTasks() {
+      try { localStorage.setItem('cet138-tasks', JSON.stringify(tasks)); } catch (e) { /* ignore */ }
+    }
+
+    function renderTasks() {
+      taskList.innerHTML = '';
+      tasks.forEach(function (t) {
+        const li = document.createElement('li');
+        li.className = 'task' + (t.done ? ' done' : '');
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = t.done;
+        cb.addEventListener('change', function () { t.done = cb.checked; saveTasks(); renderTasks(); });
+
+        const span = document.createElement('span');
+        span.textContent = t.text;           // textContent avoids HTML injection
+
+        const del = document.createElement('button');
+        del.textContent = 'x';
+        del.setAttribute('aria-label', 'Delete task ' + t.text);
+        del.addEventListener('click', function () {
+          tasks = tasks.filter(function (x) { return x.id !== t.id; });
+          saveTasks(); renderTasks();
+        });
+
+        li.append(cb, span, del);
+        taskList.appendChild(li);
+      });
+      const done = tasks.filter(function (t) { return t.done; }).length;
+      taskStats.textContent = done + ' of ' + tasks.length + ' tasks completed';
+    }
+
+    taskForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const text = taskInput.value.trim();
+      if (text === '') { taskErr.textContent = 'Please type a task first.'; return; }
+      taskErr.textContent = '';
+      tasks.push({ id: Date.now(), text: text, done: false });
+      taskInput.value = '';
+      saveTasks(); renderTasks();
+    });
+    document.getElementById('clearDone').addEventListener('click', function () {
+      tasks = tasks.filter(function (t) { return !t.done; });
+      saveTasks(); renderTasks();
+    });
+    loadTasks(); renderTasks();
+
+    /* ---------- 2. Counter ---------- */
+    let count = 0;
+    const countEl = document.getElementById('count');
+    const parityEl = document.getElementById('parity');
+    function updateCount(change) {
+      count = change === 0 ? 0 : count + change;
+      countEl.textContent = count;
+      parityEl.textContent = count + ' is ' + (count % 2 === 0 ? 'even' : 'odd') +
+        (count < 0 ? ' and negative' : count > 0 ? ' and positive' : '');
+    }
+    document.getElementById('inc').addEventListener('click', function () { updateCount(1); });
+    document.getElementById('dec').addEventListener('click', function () { updateCount(-1); });
+    document.getElementById('reset').addEventListener('click', function () { updateCount(0); });
+    updateCount(0);
+
+    /* ---------- 3. Tip calculator ---------- */
+    const bill = document.getElementById('bill');
+    const pct = document.getElementById('pct');
+    const tipOut = document.getElementById('tipOut');
+    const tipErr = document.getElementById('tipErr');
+    function calcTip() {
+      const b = parseFloat(bill.value);
+      const p = parseFloat(pct.value);
+      if (bill.value === '') { tipErr.textContent = ''; tipOut.textContent = 'Enter an amount to see the total.'; return; }
+      if (isNaN(b) || b < 0 || isNaN(p) || p < 0) { tipErr.textContent = 'Please use positive numbers.'; return; }
+      tipErr.textContent = '';
+      const tip = b * p / 100;
+      tipOut.textContent = 'Tip:   ' + tip.toFixed(2) + '\nTotal: ' + (b + tip).toFixed(2);
+    }
+    bill.addEventListener('input', calcTip);
+    pct.addEventListener('input', calcTip);
+
+    /* ---------- 4. Array methods ---------- */
+    const students = [
+      { name: 'Aarav', mark: 72 }, { name: 'Sita', mark: 48 },
+      { name: 'Binod', mark: 85 }, { name: 'Mina', mark: 39 }, { name: 'Ram', mark: 61 }
+    ];
+    const arrOut = document.getElementById('arrOut');
+    document.getElementById('btnMap').addEventListener('click', function () {
+      arrOut.textContent = 'students.map(s => s.name.toUpperCase())\n' +
+        JSON.stringify(students.map(function (s) { return s.name.toUpperCase(); }));
+    });
+    document.getElementById('btnFilter').addEventListener('click', function () {
+      arrOut.textContent = 'students.filter(s => s.mark >= 50)\n' +
+        JSON.stringify(students.filter(function (s) { return s.mark >= 50; }).map(function (s) { return s.name; }));
+    });
+    document.getElementById('btnReduce').addEventListener('click', function () {
+      const total = students.reduce(function (sum, s) { return sum + s.mark; }, 0);
+      arrOut.textContent = 'students.reduce((sum, s) => sum + s.mark, 0) / students.length\n' + (total / students.length).toFixed(1);
+    });
+
+    /* ---------- 5. Promise / async ---------- */
+    function fakeFetchProfile() {
+      return new Promise(function (resolve, reject) {
+        setTimeout(function () {
+          resolve({ id: 1, name: 'Demo Student', course: 'BSc IT', skills: ['HTML', 'CSS', 'JS'] });
+        }, 1200);
+      });
+    }
+    const asyncOut = document.getElementById('asyncOut');
+    document.getElementById('btnLoad').addEventListener('click', async function () {
+      asyncOut.textContent = 'Loading...';
+      try {
+        const data = await fakeFetchProfile();
+        asyncOut.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        asyncOut.textContent = 'Error: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap Demo - Components and Grid</title>
+  <!-- Bootstrap is stored locally in /vendor so the demo works offline -->
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+</head>
+<body class="bg-body-tertiary">
+
+  <!-- Navbar (collapses on mobile) -->
+  <nav class="navbar navbar-expand-md navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">BootDemo</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#grid">Grid</a></li>
+          <li class="nav-item"><a class="nav-link" href="#components">Components</a></li>
+          <li class="nav-item"><a class="nav-link" href="#form">Form</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+
+    <!-- Hero / jumbotron style -->
+    <div class="p-4 p-md-5 mb-4 text-bg-dark rounded-3">
+      <h1 class="display-6 fw-bold">Bootstrap 5 in action</h1>
+      <p class="col-md-8 fs-6">Built using only Bootstrap utility classes and components - almost no custom CSS.</p>
+      <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#demoModal">Open modal</button>
+      <button class="btn btn-outline-light" id="toastBtn">Show toast</button>
+    </div>
+
+    <!-- 12-column grid -->
+    <h2 id="grid" class="h4">Responsive grid</h2>
+    <p class="text-secondary">Columns are stacked on phones, 2 per row on tablets (md) and 4 per row on desktop (lg).</p>
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-md-6 col-lg-3"><div class="card h-100 text-center"><div class="card-body"><div class="fs-1">1</div><small class="text-muted">col-lg-3</small></div></div></div>
+      <div class="col-12 col-md-6 col-lg-3"><div class="card h-100 text-center"><div class="card-body"><div class="fs-1">2</div><small class="text-muted">col-lg-3</small></div></div></div>
+      <div class="col-12 col-md-6 col-lg-3"><div class="card h-100 text-center"><div class="card-body"><div class="fs-1">3</div><small class="text-muted">col-lg-3</small></div></div></div>
+      <div class="col-12 col-md-6 col-lg-3"><div class="card h-100 text-center"><div class="card-body"><div class="fs-1">4</div><small class="text-muted">col-lg-3</small></div></div></div>
+    </div>
+
+    <!-- Components -->
+    <h2 id="components" class="h4">Components</h2>
+    <div class="row g-3 mb-4">
+      <div class="col-lg-6">
+        <div class="alert alert-success d-flex align-items-center" role="alert">Alert: operation successful!</div>
+        <div class="mb-3">
+          <span class="badge text-bg-primary">Primary</span>
+          <span class="badge text-bg-success">Success</span>
+          <span class="badge text-bg-danger">Danger</span>
+          <span class="badge rounded-pill text-bg-info">Pill</span>
+        </div>
+        <label class="form-label">Progress</label>
+        <div class="progress mb-3" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 70%">70%</div>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item active">Active item</li>
+          <li class="list-group-item">HTML</li>
+          <li class="list-group-item">CSS</li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">JavaScript <span class="badge text-bg-secondary">next</span></li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <!-- Accordion -->
+        <div class="accordion" id="acc">
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1">What is the grid?</button></h3>
+            <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#acc"><div class="accordion-body">A 12-column flexbox system with breakpoints (sm, md, lg, xl, xxl).</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2">What are utilities?</button></h3>
+            <div id="a2" class="accordion-collapse collapse" data-bs-parent="#acc"><div class="accordion-body">Single-purpose classes like <code>mt-3</code>, <code>d-flex</code>, <code>text-center</code>.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3">Does it need JavaScript?</button></h3>
+            <div id="a3" class="accordion-collapse collapse" data-bs-parent="#acc"><div class="accordion-body">Interactive parts (modal, accordion, navbar toggle) use Bootstrap's JS bundle via <code>data-bs-*</code> attributes.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <h2 id="form" class="h4">Form with validation styles</h2>
+    <form class="row g-3 needs-validation mb-5" novalidate>
+      <div class="col-md-6">
+        <label for="fn" class="form-label">Full name</label>
+        <input type="text" class="form-control" id="fn" required>
+        <div class="invalid-feedback">Please enter your name.</div>
+        <div class="valid-feedback">Looks good!</div>
+      </div>
+      <div class="col-md-6">
+        <label for="em" class="form-label">Email</label>
+        <div class="input-group">
+          <span class="input-group-text">@</span>
+          <input type="email" class="form-control" id="em" required>
+          <div class="invalid-feedback">Enter a valid email.</div>
+        </div>
+      </div>
+      <div class="col-md-8">
+        <label for="role" class="form-label">Interested in</label>
+        <select class="form-select" id="role" required>
+          <option value="">Choose...</option><option>Front-end</option><option>Back-end</option><option>Full stack</option>
+        </select>
+        <div class="invalid-feedback">Pick an option.</div>
+      </div>
+      <div class="col-md-4 d-flex align-items-end"><button class="btn btn-primary w-100" type="submit">Submit</button></div>
+    </form>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="demoModal" tabindex="-1" aria-labelledby="mTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="mTitle">Bootstrap modal</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">This pop-up is created with HTML data attributes only - no custom JavaScript.</div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header"><strong class="me-auto">Bootstrap</strong><small>now</small><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div>
+      <div class="toast-body">Toasts are triggered with a tiny bit of JS.</div>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script>
+    // Show toast using Bootstrap's JS API
+    document.getElementById('toastBtn').addEventListener('click', function () {
+      bootstrap.Toast.getOrCreateInstance(document.getElementById('liveToast')).show();
+    });
+    // Enable Bootstrap's validation styles
+    document.querySelectorAll('.needs-validation').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        if (!form.checkValidity()) { e.preventDefault(); e.stopPropagation(); }
+        form.classList.add('was-validated');
+      });
+    });
+  </script>
+</body>
+</html>

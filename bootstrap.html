@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bootstrap section with grid, components and validation demo">
+  <title>Bootstrap Framework | Anish Kumal ePortfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anish<span>.</span>dev</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="fullstack.html">Full Stack</a></li><li><a href="html.html">HTML</a></li><li><a href="css.html">CSS</a></li><li><a href="bootstrap.html" class=active aria-current=page>Bootstrap</a></li><li><a href="javascript.html">JavaScript</a></li></ul>
+  </div>
+</nav>
+<main>
+<header class="page-head"><div class="wrap">
+  <div class="num">SECTION 4 OF 5</div>
+  <h1>Bootstrap Framework</h1>
+  <p>Bootstrap is a front-end CSS and JavaScript framework of ready-made, responsive components. It lets developers build consistent interfaces quickly by adding classes to HTML.</p>
+</div></header>
+<section class="block"><div class="wrap">
+  <h2>What I understand</h2>
+  <div class="grid cols-3"><article class="card static"><div class="tag">GRID</div><h3>12-column system</h3><p><code>container</code> &rarr; <code>row</code> &rarr; <code>col-*</code>. Breakpoints <code>sm, md, lg, xl, xxl</code> let a layout stack on phones and spread out on desktops.</p></article><article class="card static"><div class="tag">UTILITIES</div><h3>Single-purpose classes</h3><p>Spacing (<code>mt-3</code>, <code>p-4</code>), flex (<code>d-flex</code>), colour (<code>text-bg-dark</code>) and sizing classes reduce custom CSS.</p></article><article class="card static"><div class="tag">COMPONENTS</div><h3>Ready-made UI</h3><p>Navbar, cards, buttons, alerts, badges, progress bars, list groups, accordion, modal and toast.</p></article><article class="card static"><div class="tag">FORMS</div><h3>Styled inputs</h3><p><code>form-control</code>, <code>form-select</code>, <code>input-group</code> and validation classes such as <code>was-validated</code>.</p></article><article class="card static"><div class="tag">JS PLUGINS</div><h3>data-bs attributes</h3><p>The bundle adds behaviour such as collapse, modal and toast, triggered with <code>data-bs-toggle</code> or its JavaScript API.</p></article><article class="card static"><div class="tag">PROS &amp; CONS</div><h3>When to use it</h3><p>Fast, consistent and well documented, but sites can look generic and unused CSS adds weight. I combine it with custom CSS when needed.</p></article></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>Example: grid and modal</h2>
+  <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;bootstrap.min.css&quot;&gt;
+
+&lt;div class=&quot;container&quot;&gt;
+  &lt;div class=&quot;row g-3&quot;&gt;
+    &lt;div class=&quot;col-12 col-md-6 col-lg-3&quot;&gt;
+      &lt;div class=&quot;card h-100 text-center&quot;&gt;Column&lt;/div&gt;
+    &lt;/div&gt;
+    ...
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;button class=&quot;btn btn-primary&quot; data-bs-toggle=&quot;modal&quot; data-bs-target=&quot;#demoModal&quot;&gt;Open&lt;/button&gt;
+
+&lt;script src=&quot;bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;</code></pre>
+  <p class="note">Bootstrap 5.3.3 is stored in the <code>vendor/</code> folder of this zip, so the demo works without an internet connection.</p>
+</div></section>
+
+<section class="block" id="demo"><div class="wrap">
+  <h2>Live demonstration</h2>
+  <div class="demo-frame">
+    <div class="demo-bar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <span>demos/bootstrap-demo.html - Components and Grid</span>
+      <a href="demos/bootstrap-demo.html" target="_blank" rel="noopener">Open in new tab &#8599;</a>
+    </div>
+    <iframe src="demos/bootstrap-demo.html" title="demos/bootstrap-demo.html - Components and Grid" loading="lazy"></iframe>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>What the demo shows and how it works</h2>
+  <ol class="steps"><li><strong>Navbar:</strong> <code>navbar-expand-md</code> collapses into a hamburger menu below 768px. The toggle button uses <code>data-bs-toggle=&quot;collapse&quot;</code>. Shrink the demo to see it.</li><li><strong>Responsive grid:</strong> each card is <code>col-12 col-md-6 col-lg-3</code>, giving 1, 2 or 4 per row depending on screen width.</li><li><strong>Components:</strong> alert, badges, striped animated progress bar, list group and an accordion that keeps one panel open using <code>data-bs-parent</code>.</li><li><strong>Modal and toast:</strong> the modal needs only data attributes (no custom JS); the toast uses Bootstrap's JavaScript API: <code>bootstrap.Toast.getOrCreateInstance(el).show()</code>.</li><li><strong>Validation:</strong> the form has <code>novalidate</code> and the class <code>needs-validation</code>. On submit, a small script calls <code>checkValidity()</code> and adds <code>was-validated</code> so Bootstrap shows the green/red feedback messages.</li></ol>
+</div></section>
+
+<div class="wrap pager"><a class="btn ghost" href="css.html">&larr; CSS</a><a class="btn" href="javascript.html">JavaScript &rarr;</a></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Anish Kumal &middot; ISMT College &middot; BSc IT &middot; CET138 Full Stack Development &middot; Assignment 1<br>
+    <a href="mailto:anishkumal1000@gmail.com">anishkumal1000@gmail.com</a></p>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
