@@ -26,9 +26,6 @@ python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 Publish with GitHub Pages
-Push the contents of this folder to a GitHub repository.
-Go to Settings > Pages.
-Under Build and deployment, choose Deploy from a branch, select `main` and `/ (root)`, then save.
 The site will be available at `https://<username>.github.io/<repository>/`.
 Project structure
 ```
